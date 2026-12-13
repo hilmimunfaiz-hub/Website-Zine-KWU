@@ -5,8 +5,8 @@ function ProductCard({ title, featured = false }) {
     <article
       className={
         featured
-          ? 'relative z-10 h-[300px] w-[40vw] max-w-[390px] shrink-0 border-[3px] border-cream md:h-[430px] md:w-[300px] lg:h-[500px] lg:w-[390px]'
-          : 'relative h-[220px] w-[28vw] max-w-[340px] shrink-0 border-[3px] border-cream md:h-[330px] md:w-[250px] lg:h-[420px] lg:w-[340px]'
+            ? 'relative z-10 h-[300px] w-[58vw] max-w-[390px] shrink-0 border-[3px] border-cream md:h-[430px] md:w-[300px] lg:h-[500px] lg:w-[390px]'
+            : 'relative h-[220px] w-[36vw] max-w-[340px] shrink-0 border-[3px] border-cream md:h-[330px] md:w-[250px] lg:h-[420px] lg:w-[340px]'
       }
     >
       <h3
@@ -46,7 +46,7 @@ export default function OurProduct() {
         Our Product
       </h2>
 
-      <div className="relative z-10 mx-auto mt-10 flex w-[96vw] items-end justify-center md:mt-14 md:w-[1120px] md:gap-10 lg:mt-16 lg:gap-12">
+      <div className="relative z-10 mx-auto mt-10 flex w-[130vw] -translate-x-[15vw] items-end justify-center gap-2 md:mt-14 md:w-[1120px] md:-translate-x-0 md:gap-10 lg:mt-16 lg:gap-12">
         <ProductCard title="Coming Soon" />
         <ProductCard title="Mlampah: Solo – First Edition" featured />
         <ProductCard title="Coming Soon" />

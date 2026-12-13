@@ -32,7 +32,14 @@ export default function ContactUs() {
 
     setSending(true)
     try {
-      const res = await fetch(import.meta.env.VITE_SHEET_URL, {
+      const sheetUrl = import.meta.env.VITE_SHEET_URL
+      if (!sheetUrl) {
+        setStatus('Message not sent. Please try again.')
+        setSending(false)
+        return
+      }
+
+      const res = await fetch(sheetUrl, {
         method: 'POST',
         body: new URLSearchParams({ name, email, message }),
       })
