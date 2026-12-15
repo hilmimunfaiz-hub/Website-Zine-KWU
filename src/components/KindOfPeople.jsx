@@ -16,56 +16,49 @@ const MEMBERS = [
     photo: fotoMuunnn,
     name: 'Muunnn',
     role: 'Web Designer',
-    extraLabel: 'hobby',
-    extraValue: '',
+    hobby: 'Hobby',
   },
   {
     id: 'wafi',
     photo: fotoWafi,
     name: 'Wafi',
     role: 'Merch Designer',
-    extraLabel: 'Age',
-    extraValue: '',
+    hobby: 'Hobby',
   },
   {
     id: 'viko',
     photo: fotoViko,
     name: 'Viko',
     role: 'Zine Design',
-    extraLabel: 'Age',
-    extraValue: '',
+    hobby: 'Hobby',
   },
   {
     id: 'kimet',
     photo: fotoKimet,
     name: 'Kimet',
     role: 'Zine Design',
-    extraLabel: 'Age',
-    extraValue: '',
+    hobby: 'Hobby',
   },
   {
     id: 'reza',
     photo: fotoReza,
     name: 'Reza',
     role: 'Zine Designer',
-    extraLabel: 'Age',
-    extraValue: '',
+    hobby: 'Hobby',
   },
   {
     id: 'hunafa',
     photo: fotoHunafa,
     name: 'Hunafa',
     role: 'Merch Designer',
-    extraLabel: 'Age',
-    extraValue: '',
+    hobby: 'Hobby',
   },
   {
     id: 'lio',
     photo: fotoLio,
     name: 'Lio',
     role: 'Marketing',
-    extraLabel: 'Age',
-    extraValue: '',
+    hobby: 'Hobby',
   },
 ]
 
@@ -170,9 +163,7 @@ export default function KindOfPeople() {
                     <p className="text-[8.5px] font-bold leading-[1.45] tracking-[-0.03em] text-orange md:text-[12.5px] lg:text-[15.5px]">
                       <span className="block truncate">Name : {member.name}</span>
                       <span className="block truncate">Does : {member.role}</span>
-                      <span className="block truncate">
-                        {member.extraLabel} : {member.extraValue}
-                      </span>
+                      <span className="block truncate">Hobby : {member.hobby}</span>
                     </p>
                   </div>
                 </div>

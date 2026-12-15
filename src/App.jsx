@@ -6,6 +6,7 @@ import WhatIsPlesir from './components/WhatIsPlesir'
 import Zine from './components/Zine'
 import OurProduct from './components/OurProduct'
 import ContactUs from './components/ContactUs'
+import MakeItYours from './components/MakeItYours'
 import Footer from './components/Footer'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Zine />
         <Pita variant="bottom" />
         <OurProduct />
+        <MakeItYours />
         <ContactUs />
       </main>
       <Footer />
