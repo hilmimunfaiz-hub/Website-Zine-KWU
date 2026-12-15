@@ -6,7 +6,7 @@ Website satu halaman untuk Plesir, zine wisata dan budaya lokal di Solo.
 - React + Vite (JavaScript, .jsx)
 - Tailwind CSS v4 lewat `@tailwindcss/vite`; token warna dan font di `@theme` pada `src/index.css`
 - Animasi: paket `motion` (`import { motion } from "motion/react"`) dan CSS keyframes
-- Tanpa UI library; satu-satunya backend adalah Google Apps Script untuk form
+- Tanpa UI library; form dikirim langsung ke Google Form
 
 ## Wajib dibaca
 @docs/design.md

@@ -42,19 +42,23 @@ Buka di tab baru: `https://wa.me/${VITE_WA_NUMBER}?text=${encodeURIComponent(pes
 
 > Halo, aku mau redeem buku kenangan zine dari Plesir! Aku sudah memiliki voucher/kode redeem dan ingin menukarkannya. Boleh minta informasi mengenai proses penukarannya? Terima kasih! 😊
 
-## 7. Send us a note -> Google Sheets
-Kirim ke Apps Script (`scripts/google-apps-script.gs`), bukan ke link spreadsheet:
+## 7. Send us a note -> Google Form
+Kirim langsung ke `https://docs.google.com/forms/d/e/1FAIpQLSdwXR1L_Xm73PU0_gxT9hTVBV8T8PWe1hef7_7lBwnnkkrJXQ/formResponse`:
 
 ```js
-const res = await fetch(import.meta.env.VITE_SHEET_URL, {
+await fetch(GOOGLE_FORM_RESPONSE_URL, {
   method: "POST",
-  body: new URLSearchParams({ name, email, message }),
-});
-const data = await res.json(); // { ok: true }
+  mode: "no-cors",
+  body: new URLSearchParams({
+    "entry.2142645791": name,
+    "entry.613287418": email,
+    "entry.1282650865": message,
+  }),
+})
 ```
 - Wajib diisi: nama, email valid, pesan.
 - Saat mengirim, tombol nonaktif bertuliskan "Sending…".
-- Berhasil hanya jika `data.ok`: tampilkan "Message sent" dan kosongkan form.
+- Setelah fetch berhasil: tampilkan "Message sent" dan kosongkan form.
 - Gagal: tampilkan "Message not sent. Please try again." dan pertahankan isian.
 
 ## 8. Upload Foto

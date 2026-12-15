@@ -4,6 +4,9 @@ import bungaBanyaSvg from '../assets/Asset/Bunga Banya.svg'
 const WHATSAPP_MESSAGE =
   'Halo, aku mau redeem buku kenangan zine dari Plesir! Aku sudah memiliki voucher/kode redeem dan ingin menukarkannya. Boleh minta informasi mengenai proses penukarannya? Terima kasih! 😊'
 
+const GOOGLE_FORM_RESPONSE_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdwXR1L_Xm73PU0_gxT9hTVBV8T8PWe1hef7_7lBwnnkkrJXQ/formResponse'
+
 export default function ContactUs() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('')
@@ -32,24 +35,18 @@ export default function ContactUs() {
 
     setSending(true)
     try {
-      const sheetUrl = import.meta.env.VITE_SHEET_URL
-      if (!sheetUrl) {
-        setStatus('Message not sent. Please try again.')
-        setSending(false)
-        return
-      }
-
-      const res = await fetch(sheetUrl, {
+      await fetch(GOOGLE_FORM_RESPONSE_URL, {
         method: 'POST',
-        body: new URLSearchParams({ name, email, message }),
+        mode: 'no-cors',
+        body: new URLSearchParams({
+          'entry.2142645791': name,
+          'entry.613287418': email,
+          'entry.1282650865': message,
+          submit: 'Submit',
+        }),
       })
-      const data = await res.json()
-      if (data.ok === true) {
-        setForm({ name: '', email: '', message: '' })
-        setStatus('Message sent')
-      } else {
-        setStatus('Message not sent. Please try again.')
-      }
+      setForm({ name: '', email: '', message: '' })
+      setStatus('Message sent')
     } catch {
       setStatus('Message not sent. Please try again.')
     } finally {
