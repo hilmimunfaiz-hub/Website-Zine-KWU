@@ -42,7 +42,6 @@ export default function ContactUs() {
           'entry.2142645791': name,
           'entry.613287418': email,
           'entry.1282650865': message,
-          submit: 'Submit',
         }),
       })
       setForm({ name: '', email: '', message: '' })
